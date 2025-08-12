@@ -1,0 +1,32 @@
+1.https://dashboard.ngrok.com/get-started        ngrok
+
+
+
+运行命令开发端口
+ngrok http 3001
+
+ngrok映射指定域名（前提域名要与公网IP关联---安全组）
+https://blog.csdn.net/weixin_36065510/article/details/60332767
+
+ngrok http -region=us -hostname=dev.example.com 8000
+
+
+
+
+
+
+
+
+
+
+
+ 
+2. https://www.jianshu.com/p/513a59953edd                       localtunnel
+
+
+
+
+ const stop = document.getElementsByClassName('stopTransform')
+    stop[0].onMouseOut = () => {
+      console.log('122222222222')
+    }onMouseOver={() => clearInterval(window.id)}

@@ -1,0 +1,33 @@
+Mogodb
+
+切换数据地址
+mongod -dbpath D:\data
+查看问题 路径  // https://blog.csdn.net/chenjuqing168/article/details/86603030?utm_medium=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.control&dist_request_id=1328741.51013.16170870076491071&depth_1-utm_source=distribute.pc_relevant.none-task-blog-BlogCommendFromMachineLearnPai2-1.control
+mongod
+
+C:\Program Files\MongoDB\Server\4.0\bin>"C:\Program Files\MongoDB\Server\4.0\bin\mongod.exe" --dbpath "C:\Program Files\MongoDB\Server\4.0\data"
+
+
+linx
+1.运行
+cmd  —>  mongo.exe
+2.查看所有数据库
+show dbs
+3.查看端口
+db.getMongo()
+4.查看数据    查看数据db.库名.find()
+db.stats()
+5.切换数据库
+use tdv        (名称)
+3.创建
+use runoob（名称）
+4.删除
+db.数据库名称.drop()
+
+连接远程服务器MongoDB    开启一个cmd
+mongo 42.114.29.206:27017/log        无密码
+mongo 42.114.29.206:27017/log  -u user -p password   有密码
+mongo 47.108.92.51:27017/maoyanApp   //测试不能用
+Ubuntu
+
+Studio 3T 2018.4.2 Uninstall

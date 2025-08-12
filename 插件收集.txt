@@ -1,0 +1,72 @@
+npm install copy-to-clipboard --save     复制链接  
+npm install --save react-countup           数字显示
+npm install react-color --save               颜色拾取器
+npm i react-zmage                              React 的的图片缩放控件
+https://www.html.cn/doc/jsdoc/index.html       JSDoc 中文文档
+npm i react-helmet                              可复用的React组件将管理对文档头的所有更改    见 https://linux.ctolib.com/nfl-react-helmet.html
+npm i echarts-for-react                        echarts组件
+npm i query-string                              解析和字符串化URL 查询字符串
+npm i multiparty     node+图片上传
+npm i react-loadable             一个动态导入加载组件的高阶组件.
+https://css-doodle.com/                来绘制CSS图案的WEB组件     链接 https://codepen.io/yuanchuan/pens/popular/12/
+cnpm install uuid/v1    生成唯一的标识符 （例：_id）
+https://github.com/ldwonday/zh-address-parse       文本住址及地址解析
+url 的正则表达式：path-to-regexp             https://www.jianshu.com/p/7d2dbfdd1b0f
+
+npm install path-to-regexp                                   url 的正则表达式：path-to-regexp        https://www.jianshu.com/p/7d2dbfdd1b0f
+npm install history --save                                      使用history插件管理浏览记录  https://react-guide.github.io/react-router-cn/docs/guides/basics/Histories.html       https://www.cnblogs.com/ye-hcj/p/7741742.html
+npm install http-server -g                                     通过手机访问本地编写的html页面  https://segmentfault.com/a/1190000009408795
+在React中使用百度地图api的一系列demo                                                                                 https://juejin.im/post/5b9e1e1df265da0aa41e5dcf
+ 视频 dplayer                              http://dplayer.js.org/zh/guide.html#hls       
+
+
+highchecktree       http://www.htmleaf.com/jQuery/Form/201505301936.html
+layui                       https://www.layui.com/doc/     
+highchecktree是一款使用指定源数据生成带复选框的树形结构的jQuery插件。
+该树形结构插件对于在大数据的处理上性能十分出色。它使用懒加载的形式来提供性能，子节点会在点击时才去加载数据。
+
+egg.js 视频
+https://www.bilibili.com/video/av54679398?p=3
+
+
+JQuery
+ <script src="https://cdn.staticfile.org/jquery/1.10.2/jquery.min.js"></script>
+
+BootStrap ( 获取最新版地址，请关注官网http://getbootstrap.com/getting-started/ )
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+IE8 
+<!-- [if lt IE 9]>
+       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+<![endif] -->
+
+
+
+     C:\Users\14756\Documents\Tencent Files\1475663629\FileRecv
+
+
+货币计算或者要求数字计算精度准确的情况可以使用这个库：
+https://www.npmjs.com/package/currency.js
+
+
+ npm install --save styled-components      styled-components的基本使用指南      https://www.jianshu.com/p/2d5f037c7df9
+
+CSS中的AT规则              http://zervanto.farbox.com/post/css3mo-fa-mu-lu/csszhong-de-atgui-ze#toc_5
+
+您的Tiny Cloud高级插件已添加到此API密钥，一旦将更新的API密钥添加到TinyMCE初始化中，即可从gouchaoming.com使用。
+API密钥
+p0dr8f62s0l0em9p88jyw93sveaoqa1k84cr5ezag46tpop4
+<script src =“ https://cdn.tiny.cloud/1/ p0dr8f62s0l0em9p88jyw93sveaoqa1k84cr5ezag46tpop4 /tinymce/5/tinymce.min.js”> </ script>
+
+  <iframe
+            src="http://10.0.204.46:8000/screen?shareId=5d0fad9c592b4884e9fac97a"
+            style={{
+              width: '4608px',
+              height: '1080px',
+            }}
+          />
+
+
+缩放
+document.getElementsByTagName('body')[0].style.zoom=.8  
+body宽高
+document.getElementsByTagName('body')[0].style.height = window.innerHeight+'px'; 

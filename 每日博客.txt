@@ -1,0 +1,89 @@
+
+1，vscode中如何针对某个项目禁用git    文件 -> 首选项 -> 设置 
+"git.enabled": false,
+"git.path": null,
+"git.autofetch": false
+
+一 标签后面传参数 （<a href="xiangqing.html?id=5b6a9fc8eed02744fc17a289" id="jump" ></a>） 
+    let arr = location.search;
+    let id = arr.split("=")[1];
+    console.log(id);
+二 精确查找（findType: "exact"）；
+        let data = await client.get('/hot',{submitType:"findJoin",ref:"films"});//关系查找
+三 后台也可以这样拿(let id=req.params.id)
+     let id=req.params.id;
+四 
+五 分页代码
+     render(page = 1, rows = 1, arr)；
+     let pageStr = "";
+     for(let i = 1;i <= data.maxpage;i++){
+     pageStr += `<a class="pageIndex" data-index="${i}" href="#">${i}</a>`;
+     }
+     if(data.curpage > 1){
+     pageStr = `<a class="prev">上一页</a>`+pageStr;
+      }
+      if(data.curpage < data.maxpage){
+      pageStr = pageStr + "<a class='next'>下一页</a>";
+      }
+      $("#pagination").html(pageStr)
+      $("a.pageIndex").click(function(e){
+      e.preventDefault();
+      render($(this).attr("data-index"),5);
+      });
+      $("a.prev").click(function(e){
+      e.preventDefault();
+      render(data.curpage - 1,5);
+      });
+     $("a.next").click(function(e){
+     e.preventDefault();
+     render(parseInt(data.curpage) + 1);
+     });
+8/16
+
+MVC:    (mode模型view视图controller控制器)组织代码形式；
+JSX:      语法糖，可以在js运行环境里执行html代码；
+项目发布： npm buicd;
+继承：                 extends；
+真实的对象：       textInput = React.createRef();  ref={this.textInput}；
+静态默认值：       static defaultProps = { }     用 this.props访问；
+事务：                就是当render()调用时，函数执行的先后顺序；遇到异步的一会放入到队列中，为避免重复刷新；
+setState（{}）：     是一个异步函数；
+props:                   组件和组件之间的通信借口；
+写props归结：       1先定一个目录   2.引入React,建立组件并export default暴露接口,创建一个类，render(){return()}；   
+                             3index.js用import 变量 from "组件.js"引入,并ReactDOM.render( <变量名/>, root )调用;
+                             4需要定义默认参数static defaultProps = { }  用 this.props访问；
+props（只读）和state的区别：  props是静态参数默认值； state是状态值，可变的，state变化会触发props的值变化；
+ES6对象合并及赋值：  Object.assign({}, todo, { completed: !todo.completed })  ;
+React流程:      首先引用这个React  然后创建一个class类并继承Component构造函数，render(){ return()}; ReactDOM.render(变量名/，root)；
+React替换元素：                 <Fragment></Fragment> 去掉父容器，替换父容器；
+合成事件：          是在js里在真实的节点上绑定的事件称为合成事件；
+合成事件特点：   1 所以的事件都是委托在document身上，  2合成事件中无法原生事件；
+                          3 原生事件能阻止合成事件     4 event对象是公用的，会销毁；
+click绑定:            document.addEventListener("click", e => { })；
+生命周期：      componentDidMount = () => { }；只有render();加载完成后才会进入生命周期方法；
+                       Mounting：已插入真实 DOM
+                       Updating：正在被重新渲染
+                       Unmounting：已移出真实 DOM
+鼠标坐标：      clientX，clientY；
+阻止事件：      e.stopPropagation()；
+组件方法：      1如果是纯展示用函数/参数是（props）;
+                       2组件如果有动态的的属性，可以用React class;                   
+
+
+var reg = new RegExp('[\\u4E00-\\u9FFF]+', 'g')
+
+
+https://www.cnblogs.com/8023-CHD/p/11398969.html
+防抖原理:
+事件响应函数在段时间后才 执行，如果在这段时间内再次调用，则重新计算执行时间; 当预定的时间内
+防抖场景
+1.scroll 事件滚动
+2.搜索框 输入查询
+3.表单验证
+3.按钮提交事件
+4.浏览器缩放，窗口缩放resize事件
+
+节流原理:
+如果你持续触发事件，每隔段时间， 只执行一次事件
+
+

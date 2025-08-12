@@ -1,0 +1,42 @@
+https://www.jianshu.com/p/9a9ed7eaf655
+
+
+
+注册
+https://www.npmjs.com
+
+删除
+npm unpublish --force   //npm unpublish troy_gcm --force
+
+退出电脑登录
+npm logout
+
+查看登录信息
+npm config ls
+在输出的信息中有一个userconfig,复制后面的路径，然后在终端打开这个文件就可以查看登陆的信息。
+
+发布项目
+前提：npm源切换为   npm config set registry http://registry.npmjs.org
+npm publish   
+
+修改版本
+npm version patch
+
+取消全局链接
+npm unlink
+
+删除版本
+npm unpublish <ame>@<版本号>  npm unpublish vue3-cli@1.0.1
+
+忽略
+可以通过 .gitignore 或 .npmignore 文件忽略
+
+更改发布
+npm version <update_type>
+update_type就是版本号的意思,会自动更新package.json里面的版本号
+然后重新 npm publish,更新就会完成
+
+
+注意 
+发布名称是否重名
+账号验证

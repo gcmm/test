@@ -1,0 +1,183 @@
+1.悬浮
+ animation: movie linear 1.5s infinite 5s;
+@keyframes movie {
+      0%,
+      100% {
+        transform: translate(0, -20px);
+      }
+      50% {
+        transform: translate(0, -0);
+      }
+    }
+
+
+2.视频
+video {      
+  object-fit: fill;     //内容填满
+}
+ <video
+        width={width}
+        height={height}
+        autoPlay="autoplay"     //自动播放
+      >
+        <source
+          // src="movie.mp4"
+          src="http://huya-w7.huya.com/1721/7494684/1300/e49eb1386cfff4f453703140a43e1659.mp4"
+          type="video/mp4"
+        ></source>
+      </video>
+
+3.图片缩略 （ 参考 https://www.cnblogs.com/libo0125ok/p/8422617.html     css图片滤镜特效 https://blog.csdn.net/itcast_cn/article/details/86589630
+.calsse{
+object-fit: fill;
+}
+
+4. <div dangerouslySetInnerHTML = {{__html:返回的html代码}} ></div>
+
+5.滚动条
+.innerbox {
+      overflow-x: hidden;
+      overflow-y: auto;
+      color: #000;
+      font-size: .7rem;
+      font-family: "\5FAE\8F6F\96C5\9ED1", Helvetica, "黑体", Arial, Tahoma;
+      height: 100%;
+    }
+    /*滚动条样式*/
+    .innerbox::-webkit-scrollbar {
+      /*滚动条整体样式*/
+      width: 4px;
+      /*高宽分别对应横竖滚动条的尺寸*/
+      height: 4px;
+    }
+
+    .innerbox::-webkit-scrollbar-thumb {
+      /*滚动条里面小方块*/
+      border-radius: 5px;
+      -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .innerbox::-webkit-scrollbar-track {
+      /*滚动条里面轨道*/
+      -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+      border-radius: 0;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+6.第五种：奇偶匹配
+:nth-child(odd) 与 :nth-child(even)
+.table > tr:nth-child(even) > td {}  （偶数行）
+.table > tr:nth-child(odd) > td {background-color: #ccc;}  （奇数行）
+
+7. 键盘事件
+		document.onkeydown = function(event) {
+			const e =
+				event || window.event || arguments.callee.caller.arguments[0]
+			if (e && e.keyCode === 27) {
+				closeFn()
+			}
+		}
+
+8.   background:linear-gradient(to left,blue,red,blue);  中间两边渐变
+      background: radial-gradient(red 24%, white 100%);  中间向两边 中间粗两边细
+      background: linear-gradient(to right, transparent 99px, #fff 1px);  刻度线
+      background: repeating-linear-gradient(      https://www.cnblogs.com/seesawgame/p/9991814.html
+        90deg,
+        transparent,
+        transparent 99px,
+        #fff,
+        #fff 100px);
+      }刻度线
+
+9.   loading加载动画
+https://www.jianshu.com/p/22383f419fa5
+
+10. import * as echarts from 'echarts'
+
+11.字体上下
+      background-image: -webkit-linear-gradient(bottom,#00e8f6,#01a2fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+12. 字体左右
+background: linear-gradient(to right, red, blue);
+    background-clip: text;
+    color: transparent;
+
+
+13.父元素子元素宽高未知，子元素在父元素里居中
+.box {position: relative;}
+.box div {position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%,-50%);}
+
+
+14.键盘事件
+    document.onkeydown = function (event) {
+      const e = event || window.event || arguments.callee.caller.arguments[0]
+      if (e && e.keyCode === 27) {
+        closeFn()
+      }
+    }
+
+
+15.路由
+import { useHistory } from 'react-router-dom'
+ const history = useHistory()
+            history.push({
+              pathname: '/welcome',
+              state: res.data.reverse() || [],
+            })
+
+16.echarts
+import React, { Component } from 'react'
+import ReactEcharts from 'echarts-for-react'
+import * as echarts from 'echarts'
+
+
+16. echarts 移入名称  1 / 2 
+formatter: function(val) {
+let str = ''
+val.map((item) => {
+return str += `<span style="color:${item.color};">   ● </span>${item.seriesName}: ${item.data}<br/>`
+})
+return str
+}
+
+
+formatter: function(val) {
+return `<span style="color:${val[0].color};">   ● </span>${val[0].seriesName}: ${val[0].data}%<br/>
+<span style="color:${val[1].color};">   ● </span>${val[1].seriesName}: ${val[1].data}%<br/>
+<span style="color:${val[2].color};">   ● </span>${val[2].seriesName}: ${val[2].data}%`
+}
+
+
+
+17.进场
+.QY_item7 .rangeContentText {
+  position: absolute;
+  left: 0;
+  top: 44%;
+  animation: move1 2s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  transition: all ease-in-out;
+}
+@keyframes move1 {
+  to {
+    left: 25%;
+  }
+}
+
+		window.onscroll = function() {
+			//获取窗口的滚动条位置
+			var sScroll = document.body.scrollTop || document.documentElement.scrollTop
+			console.log('------->', sScroll)
+			if (sScroll >= 1500) {
+				setScrollType(true)
+			} else {
+				setScrollType(false)
+			}
+		}

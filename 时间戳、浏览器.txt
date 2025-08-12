@@ -1,0 +1,65 @@
+var d = new Date('Thu May 12 2016 08:00:00 GMT+0800 (中国标准时间)');  
+youWant=d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + d.getMinutes() + ':' + d.getSeconds();  
+//yyyy-MM-dd hh:mm:ss  
+
+import moment from 'moment'
+/*
+ * 把Long类型的1527672756454日期还原yyyy-MM-dd格式日期
+ */
+
+function datetimeFormat(longTypeDate) {
+	var dateTypeDate = ''
+	var date = new Date()
+	date.setTime(longTypeDate)
+	dateTypeDate += date.getFullYear() //年
+	dateTypeDate += '-' + getMonth(date) //月
+	dateTypeDate += '-' + getDay(date) //日
+	return dateTypeDate
+}
+
+/* 
+ *把 Sun Apr 11 2021 21:31:25 GMT+0800 (中国标准时间) "2021-4-11"
+ */
+
+function standardTransferDate(willDate) {
+	let d = new Date(willDate)
+	let date = d.getFullYear() + '-' + handle(d.getMonth() + 1) + '-' + handle(d.getDate())
+	// d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + ' ' + d.getHours() + ':' + d.getMinutes() + ':' + d.getSeconds();
+	return date
+}
+
+/* 
+ *把  "2021-4-11" 转 0000000000
+ */
+function dateToTimeStamp(willData) {
+	return moment(willData).valueOf()
+}
+/* 
+ *把 Sun Apr 11 2021 21:31:25 GMT+0800 (中国标准时间) "0000000"
+ */
+function standardSpecificDate(willDate) {
+	return Date.parse(willDate)
+}
+
+
+function handle(willNum) {
+	let data = ''
+	if (willNum < 10) {
+		data = '0' + willNum
+	} else {
+		data = willNum
+	}
+	return data
+}
+
+export { standardTransferDate, datetimeFormat, dateToTimeStamp, standardSpecificDate }
+
+时间：var time = new Date(); // Tue Aug 28 2018 09:16:06 GMT+0800 (中国标准时间)
+时间戳：var timestamp = Date.parse(time); // 1535419062000 （Date.parse() 默认不取毫秒，即后三位毫秒为0）
+moment转时间：moment(time).valueOf(); // 1535419062126
+moment转时间戳：moment(timestamp).format(); // 2018-08-28T09:17:42+08:00
+
+1、Trident内核：IE最先开发或使用的，也称IE内核，360浏览器使用的也是IE内核；
+2、Webkit内核：谷歌chrome浏览器最先开发或使用，也叫谷歌内核，枫树浏览器、太阳花使用的也是谷歌内核；
+3、Gecko内核： Netscape6开始采用的内核，后来的Mozilla FireFox (火狐浏览器) 也采用了该内核，K-Meleon浏览器也是使用这种内核；
+4、Presto内核：目前只有Opera浏览器采用该内核

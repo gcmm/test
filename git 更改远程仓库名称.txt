@@ -1,0 +1,21 @@
+git push -f [远程仓库名] [本地分支名]:[远程分支名]
+
+git push -f origin master
+
+git restore --staged <file name>  取消暂存的文件
+
+
+git reset --hard num
+git push origin HEAD --force
+
+=============更改远程仓库名称=============
+git push origin :“test_1.0” “test_2.0”
+这句命令，实际进行了两个操作：
+a:将"test_1.0"分支从远程删除
+b:在远程上创建"test_2.0"分支
+git push origin -u test_2.0
+将test_2.0分支进行push操作
+
+https://zhuanlan.zhihu.com/p/493331646
+
+https://blog.csdn.net/qq_21688871/article/details/130158888

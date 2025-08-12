@@ -1,0 +1,9 @@
+# 版本号
+git reset --hard 7bdc24d4f99593e7c6106e3d963b9a54fcc40a32
+
+# 同步远程
+git push -f origin dev
+
+
+reset & revet
+https://www.rstk.cn/news/71662.html?action=onClick

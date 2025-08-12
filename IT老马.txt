@@ -1,0 +1,22 @@
+glup
+https://www.gulpjs.com.cn/docs/getting-started/quick-start/
+
+sass
+https://www.jianshu.com/p/c2e4058dd4df
+
+webpack
+https://www.jianshu.com/p/fc1bf6c3c9ad
+
+移动开发
+https://www.jianshu.com/p/4c029b6d433a
+https://www.jianshu.com/u/cb593334c8bc
+https://www.jianshu.com/p/ceb95e0135c1       li.item{$}*4
+https://github.com/amfe/article/issues/17    
+
+animate
+
+图片压缩
+https://segmentfault.com/a/1190000007276635     https://zhitu.isux.us/
+tinypng
+
+https://v.youku.com/v_show/id_XMzQwOTg1MzU2NA==.html?spm=a2hzp.8253869.0.0

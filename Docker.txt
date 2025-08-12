@@ -1,0 +1,23 @@
+1 nginx
+yum install gcc-c++ -y pcre pcre-devel -y zlib zlib-devel -y openssl openssl-devel
+https://www.linuxprobe.com/linux-install-nginx.html
+
+2 停止nginx
+cd /home/react       进入放入dist路径
+docker build -t react .   生成镜像（不能大写）
+docker run -d -p 80:80 --name myreact 镜像ID
+https://juejin.cn/post/7134100358644629535?searchId=20230727162244F71AB1B3BF41520F965E
+
+
+
+
+
+
+
+
+
+
+
+
+
+

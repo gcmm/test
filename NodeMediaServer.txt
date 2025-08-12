@@ -1,0 +1,50 @@
+参考说明   http://www.nodemedia.cn/doc/web/#/5?page_id=13
+http://y.rpsofts.com/jian.html       
+https://www.92km.net/archives/nms.html
+https://juejin.im/post/5e53411fe51d4526fe650e00#heading-5
+https://www.92km.net/archives/nms.html
+http://y.rpsofts.com/jian.html    摄像头预览
+https://www.jianshu.com/p/c141fc7881e7      利用ffmpeg实现rtmp推流
+https://zhuanlan.zhihu.com/p/62021755?from_voters_page=true     使用FFmpeg将rtsp流摄像头视频转码为rtmp播放
+https://www.jianshu.com/p/3c8c4a892f3c      ffmpeg 基本用法
+https://blog.csdn.net/qq_34845917/article/details/75077712        海康摄像头RTSP
+http://47.108.92.51:8000/panel/relays         媒体服务器
+环境配置   
+http://www.nodemedia.cn/            官网
+http://www.nodemedia.cn/doc/web/#/5?page_id=48  文档
+1. 资源服务（系统 Linux） 服务器 
+2. 推流工具（FFmpeg） http://ffmpeg.org/download.html   https://www.jianshu.com/p/c141fc7881e7
+3. NodeMediaServer（流媒体服务器）     http://www.nodemedia.cn/doc/web/#/5?page_id=31
+
+测试摄像头是否可用
+ffplay -f vfwcap -i 0
+
+查看摄像头和麦克风信息
+ffmpeg -list_options true -f dshow -i video="USB2.0 PC CAMERA" 
+
+ffmpeg查看电脑设备 
+ffmpeg -list_devices true -f dshow -i dummy
+
+
+
+IPC\DVS\DVR与NVR之间的区别
+https://blog.csdn.net/stn_lcd/article/details/73732120
+http://player.pingos.io/flv/
+
+本地视频的推流指令
+ffmpeg -re -i first.mp4 -c copy -f flv http://47.108.92.51:8000/live/stream.flv
+
+PC摄像头 向nms推送RTMP流
+ffmpeg -f dshow -i video="hm1091_techfront" -vcodec libx264 -preset:v ultrafast -tune:v zerolatency -f flv http://47.108.92.51:8000/live/stream.flv
+
+使用ffmpeg读取RTSP流，向nms推送RTMP流
+ffmpeg -re -i rtsp://admin:admin12345@10.0.5.17:554/h264/ch0/main/av_stream -c copy -f flv rtmp://47.108.92.51/live/stream
+
+播放
+ffplay http://47.108.92.51:8000/live/stream.flv
+
+rtmp://47.108.92.51/live/stream
+
+
+	<video   class="video" id="video${i+1}" preload="auto" src="${item.src}"  data-id="${i+1}" page-gesture="true" 
+				show-fullscreen-btn="false" show-center-play-btn="true" show-play-btn="false" enable-play-gesture="true" loop="true">你的浏览器不支持HTML5播放此视频</video>

@@ -1,0 +1,251 @@
+公司源
+npm config set registry http://10.0.202.35:8081/repository/tnpm
+淘宝
+npm config set registry http://registry.npm.taobao.org
+NPM
+npm config set registry http://registry.npmjs.org/
+私有
+npm set registry http://47.108.92.51:4873/
+
+https://www.jb51.net/article/186092.htm   //ssh 配置
+ssh-keygen -t rsa   //创建
+cat  id_rsa.pub     //查看
+
+查看WIFI密码
+netsh wlan show profiles name="GYKJ1912" key=clear
+
+MongoDB  https://www.jb51.net/article/136112.htm
+MongoDB 启动  
+.\mongod --dbpath="D:\mongodb\mongodb-win32-x86_64-windows-7.0.4\data"
+
+验证安装
+查找mongo安装路径   find / -name mongodb
+rpm -qa |grep mongodb
+rpm -ql mongodb-org-server
+mongo    查看版本
+cd /etc/yum.repos.d 进入mongo
+show dbs   查看数据库
+systemctl start mongod.service   启动
+systemctl stop mongod.service   关闭
+netstat -nltp|grep mongo            查看是否运行
+ps -ef | grep mongod                    查看进程
+
+
+cd /                             切换到根目录
+cd ..                            切换到到上一级目录
+cd ../..                       切换到上二级目录
+rm -f file1	               删除 ‘file1’
+rm -rf dir1                删除 ‘dir1’ 目录及其子目录内容
+del   +  Ins                命令删除 + 修改
+mkdir dir1	               创建 dir1目录
+ll                               查看 当下
+vi                              查看 当下详细文件
+ps aux|grep pid                       通过pid 查询文件位置
+pwdx pid     通过pid 查询文件位置
+vi /var/log/messages    查看日志
+
+dmesg | egrep -i -B100 'killed process'   最近被kill 原因
+
+
+更改         caps  > fn(关闭) >Ins  编辑
+更改完成  Esc  > shift+:  >  wq!  >enter
+
+netstat -ntlp                        查看端口
+netstat -anp|grep pid        pid查端口
+kill －9 324    杀进程
+
+运行的端口                        命令：netstat -tunlp
+查看端口                           命令 : netstat -anp|grep 8000
+查看node是否已配置       命令：node --version
+查看 pm2是否已配置       命令：pm2 --version
+减压   tar -xvf
+查看进程是否运行     ps -ef | grep mongod
+查看   路径 whereis node
+
+ls 列出当前目录
+
+cmd 查本地端口
+netstat -ano
+netstat -ano | findstr pid
+tasklist|findstr "Pid"    进程id执行 确认进程名称
+TASKKILL /F /IM “name”任务名
+
+ mongod --dbpath=..\data\db
+
+查看已开端口
+firewall-cmd --zone=public --list-ports
+开服务端口
+firewall-cmd --zone=public --add-port=8001/tcp --permanent
+firewall-cmd --reload       （刷新防火墙）
+
+VPN账号密码  Develop03/shaosy@2018
+
+防火墙：
+启动防火墙：systemctl start firewalld
+关闭防火墙：systemctl stop firewalld
+防火墙状态：systemctl status firewalld
+开机禁用:     systemctl disable firewalld
+开机启用:     systemctl enable firewalld
+
+
+PM2 常用命令
+pm2 restart all   重启所有应用
+pm2 list             列出所有pm2启动的项目
+pm2 delete 3    删除id为“3”的应用
+pm2 restart 3    重新启动id为“3”的应用
+pm2 logs 3        显示id为“3”的应用的日志
+
+
+linux如何查看端口被哪个进程占用
+https://jingyan.baidu.com/article/546ae1853947b71149f28cb7.html
+
+npm 命令
+npm update 模块名                        更新模块
+npm uninstall vuex                         卸载vuex成功
+npm install vuex@0.6.1 --save      安装vuex0.6.1版本成功  npm install @troy/tdv-component@1.0.12
+npm prune                                       清除未被使用的模块
+npm list                                            查看当前已经安装的模块
+npm unpublish guitest@1.0.1       删除指定版本号
+npm 删除模块
+npm uninstall xxx      删除xxx模块    npm uninstall @troy/tdv-component
+npm uninstall -g xxx   删除全局模块xxx
+rimraf node_modules
+npm list -g --depth 0     查看全局的安装node
+
+yarn global add umi@
+yarn global upgrade troyfe 更新
+yarn global add troyfe 添加
+yarn remove troyfe
+npm config get prefix
+
+npm errno -4048错误
+这种错误是缓存原因导致的，首先清除缓存
+
+npm cache clean --force
+然后校验缓存依赖的完整和有效性
+
+npm cache verify
+
+ln -sf   强制软连接 （不行就强制连接）    https://www.jianshu.com/p/70ced477e5bd
+ln -s /home/node/node-v10.15.2-linux-x64/bin/node /usr/local/bin/node
+ln -s /home/node/node-v10.15.2-linux-x64/bin/npm /usr/local/bin/npm
+ln -s /home/node/node-v10.15.2-linux-x64/bin/troyfe /usr/local/bin/troyfe     //看下载位置 第一行
+
+cd 目录执行
+npm install pm2@latest -g
+ln -s /root/node-v10.15.2-linux-x64/bin/pm2 /usr/local/bin/pm2
+
+
+切换为 npm 官方源
+在 npm publish 的时候 需要切换回 npm 源
+
+
+ln -s  /usr/local/nginx-1.17.8 /usr/local/nginx
+
+Jdk
+# set Java Environment
+
+JAVA_HOME=/usr/local/jdk1.6.0_21
+
+CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
+
+PATH=$JAVA_HOME/bin:$PATH
+
+export JAVA_HOME CLASSPATH PATH
+
+
+
+Tomcat
+cd /usr/local/apache-tomcat-9.0.31/bin
+开发端口命令
+/sbin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT
+启动
+./startup.sh
+关闭
+sh shutdown.sh
+
+
+Nginx   下载包地址  http://nginx.org/en/download.html
+https://blog.csdn.net/luka2008/article/details/40391451   参考命令
+开放端口          /sbin/iptables -I INPUT -p tcp --dport 80 -j ACCEPT
+
+ find / -name nginx
+
+        location  /images/ {
+           root /usr/local/nginx_images;
+        }
+
+路径     /usr/local/nginx/sbin
+启动     1   ./nginx -s reload         2    ./nginx   (没有任何反应就代表启动成功)
+停止               ./nginx -s stop
+查看软件安装路径              whereis nginx
+查询运行文件所在路径      which nginx
+重新启动nginx     ./nginx -s reload
+
+
+类是对象的集合  对象是属性的集合
+yarn global upgrade troyfe
+服务端开发语言
+
+
+
+停止服务  sudo gitlab-runner stop
+启动服务  sudo gitlab-runner start
+重启        sudo service gitlab-runner restart
+缓存
+sudo chown -R gitlab-runner:gitlab-runner /home/gitlab-runner
+路径
+/etc/gitlab-runner            confg.toml
+
+　重启：systemctl restart docker
+
+　　　　停止： systemctl stop docker
+
+　　　　启动： systemctl start docker
+
+　　　　开机自启： systemctl enable docker
+
+　　　　查看状态： systemctl status docker
+
+
+ gitlab-runner --debug run
+
+
+gitlab-runner register \
+  --non-interactive \
+  --tls-ca-file=/etc/gitlab/ssl/gitlab.shooter.com.crt  \
+  --url "https://gitlab.com/" \
+  --registration-token "56Hoq_CsRGTjzygpPVVb" \
+  --executor "shell" \
+  --description "test" \
+  --tag-list "jiameihui" \
+  --run-untagged \
+  --locked="false"
+
+[[runners]]
+  name = "jiameihui"
+  url = "https://gitlab.com/"
+  token = "ybLDycWEqKsZ4z4z6xu9"
+  tls-ca-file = "/etc/gitlab/ssl/gitlab.shooter.com.crt"
+  executor = "shell"
+  [runners.custom_build_dir]
+  [runners.cache]
+    Type = "s3"
+    Shared = true
+    [runners.cache.s3]
+    [runners.cache.gcs]
+    [runners.cache.azure]
+
+
+docker 注册
+https://blog.csdn.net/lisongyue123/article/details/111737096
+docker 命令
+https://www.cnblogs.com/yang37/p/14464674.html
+docker 注册路径
+/var/lib/docker/volumes/gitlab-runner-config/_data
+激活
+sudo gitlab-runner verify
+
+
+
+sudo EXTERNAL_URL="http://47.108.92.51:8888" yum install -y gitlab-ee
